@@ -33,3 +33,9 @@ class TestOstoskori(unittest.TestCase):
         self.kori.lisaa_tuote(tuote1)
         self.kori.lisaa_tuote(tuote2)
         self.assertEqual(self.kori.hinta(), 8)
+
+    def test_saman_tuotteen_lisaaminen_kahdesti(self):
+        tuote = Tuote("maito", 5)
+        self.kori.lisaa_tuote(tuote)
+        self.kori.lisaa_tuote(tuote)
+        self.assertEqual(self.kori.tavaroita_korissa(), 2)
