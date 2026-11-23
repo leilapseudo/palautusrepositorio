@@ -83,3 +83,13 @@ class TestOstoskori(unittest.TestCase):
         ostokset = self.kori.ostokset()
         self.assertEqual(len(ostokset), 1)
         self.assertIsInstance(ostokset[0], Ostos)
+
+    def test_saman_tuotteen_lisaaminen_kahdesti_paivittaa_ostos_lukumaaran(self):
+        tuote = Tuote("maito", 5)
+        self.kori.lisaa_tuote(tuote)
+        self.kori.lisaa_tuote(tuote)
+
+        ostokset = self.kori.ostokset()
+        self.assertEqual(len(ostokset), 1)
+        self.assertEqual(ostokset[0].tuotteen_nimi(), "maito")
+        self.assertEqual(ostokset[0].lukumaara(), 2)
