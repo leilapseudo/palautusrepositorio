@@ -46,3 +46,8 @@ class TestOstoskori(unittest.TestCase):
         self.kori.lisaa_tuote(tuote)
         self.kori.lisaa_tuote(tuote)
         self.assertEqual(self.kori.hinta(), 10)
+
+    def test_yhden_tuotteen_lisaamisen_jalkeen_ostokset(self):
+        tuote = Tuote("maito", 5)
+        self.kori.lisaa_tuote(tuote)
+        self.assertEqual(len(self.kori.ostokset()), 1)
