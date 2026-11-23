@@ -62,3 +62,15 @@ class TestOstoskori(unittest.TestCase):
         self.assertIsInstance(ostokset[0], Ostos)
         self.assertEqual(ostokset[0].tuotteen_nimi(), "maito")
         self.assertEqual(ostokset[0].lukumaara(), 1)
+
+    def test_kaksi_eri_tuotetta_luo_kaksi_ostos_oliota(self):
+        maito = Tuote("maito", 5)
+        leipa = Tuote("leipa", 3)
+        self.kori.lisaa_tuote(maito)
+        self.kori.lisaa_tuote(leipa)
+
+        ostokset = self.kori.ostokset()
+        self.assertEqual(len(ostokset), 2)
+        self.assertIsInstance(ostokset[0], Ostos)
+        self.assertIsInstance(ostokset[1], Ostos)
+        self.assertIsNot(ostokset[0], ostokset[1])
